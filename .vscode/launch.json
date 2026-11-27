@@ -1,0 +1,36 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Awesome Pizza: Backend",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/dotnet/bin/Debug/net10.0/awesome-pizza-dotnet.dll",
+            "cwd": "${workspaceFolder}/src/dotnet",
+            "stopAtEntry": false
+        },
+        {
+            "name": "Awesome Pizza: Frontend",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/ui/src/start.js",
+            "cwd": "${workspaceFolder}/src/ui",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Awesome Pizza: Backend + Frontend",
+            "configurations": [
+                "Awesome Pizza: Backend",
+                "Awesome Pizza: Frontend"
+            ],
+            "stopAll": true
+        }
+    ]
+}

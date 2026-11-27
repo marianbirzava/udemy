@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+printf '%s\n' "Running .NET unit tests before commit..."
+exec dotnet test "$repo_root/src/awesome-pizza-dotnet.slnx"

@@ -1,0 +1,9 @@
+{
+    "chat.agentHost.agentDebugLog.enabled": true,
+    "dotnet.defaultSolution": "src/AwesomePizza.sln",
+    "github.copilot.chat.commitMessageGeneration.instructions": [
+        {
+            "file": ".github/copilot-commit-message-instructions.md"
+        }
+    ]
+}
