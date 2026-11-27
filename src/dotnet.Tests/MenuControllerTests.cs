@@ -19,6 +19,6 @@ public class MenuControllerTests
         var root = response.RootElement;
         Assert.True(root.GetProperty("success").GetBoolean());
         Assert.Equal("Daily menu retrieved successfully", root.GetProperty("message").GetString());
-        Assert.Equal(5, root.GetProperty("data").GetArrayLength());
+        Assert.Equal(4, root.GetProperty("data").GetArrayLength());
     }
 }

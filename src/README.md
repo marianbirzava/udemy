@@ -15,7 +15,7 @@ Install only the tools for the parts you want to run:
 
 The `dotnet`, `java`, `jsts`, and `py` folders each implement the **same backend API** in a different language/stack. Only run one of them at a time, since they all listen on **http://localhost:3000** by default.
 
-The repository's Git pre-commit hook runs the .NET unit tests and blocks the commit if they fail. To enable it in a fresh clone, run `git config core.hooksPath .githooks` from the repository root.
+The repository's Git pre-push hook runs the .NET unit tests and blocks the push if they fail. To enable it in a fresh clone, run `git config core.hooksPath .githooks` from the repository root.
 
 ### dotnet
 
