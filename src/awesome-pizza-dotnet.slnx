@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="dotnet/awesome-pizza-dotnet.csproj" />
+  <Project Path="dotnet.Tests/awesome-pizza-dotnet.Tests.csproj" />
+</Solution>
