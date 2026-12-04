@@ -1,0 +1,420 @@
+openapi: 3.0.3
+info:
+  title: Approval Workflow API
+  description: Authenticated quote CRUD, workflow action, and demo authentication endpoints.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+
+tags:
+  - name: Quotes
+    description: Quote management operations
+  - name: Auth
+    description: Authentication operations
+
+paths:
+  /api/login:
+    post:
+      tags: [Auth]
+      summary: Validate credentials and obtain a bearer token
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+
+  /api/protected:
+    get:
+      tags: [Auth]
+      summary: Access protected content (requires bearer token)
+      operationId: getProtectedContent
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Access granted
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          secretRecipes:
+                            type: array
+                            items:
+                              type: string
+                          staffDiscount:
+                            type: string
+                          vipCode:
+                            type: string
+                          deliveryNote:
+                            type: string
+        '401':
+          description: Unauthorized - valid token required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+
+  /api/admin:
+    get:
+      tags: [Auth]
+      summary: Access admin-only content by decoding the bearer token role
+      operationId: getAdminContent
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Welcome message for admin role
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '401':
+          description: Unauthorized - token required or invalid format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+        '403':
+          description: Forbidden - not an admin role
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiErrorResponse'
+
+  /api/quotes:
+    get:
+      tags: [Quotes]
+      summary: List quotes
+      operationId: getQuotes
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Quotes retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Quote'
+        '401':
+          description: Authentication required
+    post:
+      tags: [Quotes]
+      summary: Create a quote
+      operationId: createQuote
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Quote'
+      responses:
+        '201':
+          description: Quote created successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/Quote'
+        '400':
+          description: Quote reference is required
+        '401':
+          description: Authentication required
+
+  /api/quotes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Quote identifier
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [Quotes]
+      summary: Get a quote
+      operationId: getQuote
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Quote retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/Quote'
+        '401':
+          description: Authentication required
+        '404':
+          description: Quote not found
+
+    put:
+      tags: [Quotes]
+      summary: Update a quote
+      operationId: updateQuote
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Quote'
+      responses:
+        '200':
+          description: Quote updated successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/Quote'
+        '400':
+          description: Quote reference is required
+        '401':
+          description: Authentication required
+        '404':
+          description: Quote not found
+    delete:
+      tags: [Quotes]
+      summary: Delete a quote
+      operationId: deleteQuote
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Quote deleted successfully
+        '401':
+          description: Authentication required
+        '404':
+          description: Quote not found
+
+  /api/quotes/{id}/actions/{action}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Quote identifier
+        schema:
+          type: string
+          format: uuid
+      - name: action
+        in: path
+        required: true
+        description: Quote workflow action
+        schema:
+          type: string
+          enum: [submit, agree, disagree, resubmit, recall, cancel, approve, reject]
+    post:
+      tags: [Quotes]
+      summary: Apply a named action to the quote's current workflow state
+      description: Each action is selected by the path and accepts only the quote identifier. Actions configured to require comments are rejected because this endpoint has no comment input.
+      operationId: applyNamedQuoteAction
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Workflow action applied
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/Quote'
+        '400':
+          description: A comment is required for the selected action
+        '401':
+          description: Authentication required
+        '403':
+          description: Actor is not authorized for the action or active task
+        '404':
+          description: Quote not found
+        '409':
+          description: Action is invalid for the current state or the quote changed concurrently
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+
+  schemas:
+    ApiResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+        data: {}
+
+    ApiErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: string
+        message:
+          type: string
+
+    Quote:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        reference:
+          type: string
+        state:
+          type: string
+          enum: [Draft, InReview, SentBack, AwaitingApprover, Approved, Rejected, Cancelled]
+          readOnly: true
+        requesterId:
+          type: string
+          readOnly: true
+        reportingOrganizationId:
+          type: string
+          nullable: true
+        title:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        businessJustification:
+          type: string
+          nullable: true
+        categoryId:
+          type: string
+          nullable: true
+        categoryFields:
+          type: object
+          additionalProperties: true
+        totalAmount:
+          type: number
+          format: decimal
+          nullable: true
+        currencyCode:
+          type: string
+          nullable: true
+        euroAmount:
+          type: number
+          format: decimal
+          nullable: true
+        exchangeRateToEuro:
+          type: number
+          format: decimal
+          nullable: true
+        exchangeRateDate:
+          type: string
+          format: date
+          nullable: true
+        watcherIds:
+          type: array
+          items:
+            type: string
+        attachmentIds:
+          type: array
+          items:
+            type: string
+        approvalChainRoleCodes:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        processDefinitionVersionId:
+          type: string
+          nullable: true
+          readOnly: true
+        authorityMatrixVersionId:
+          type: string
+          nullable: true
+          readOnly: true
+        originalQuoteReference:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        submittedAt:
+          type: string
+          format: date-time
+          nullable: true
+          readOnly: true
+      required: [reference]
+
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          example: user
+        password:
+          type: string
+          format: password
+          example: pass
+      required: [username, password]
+
+    LoginResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        token:
+          type: string
+          description: Bearer token to use for authenticated requests

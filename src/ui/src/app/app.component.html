@@ -1,0 +1,19 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Approval Workflow home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Approval Workflow</span>
+    </a>
+    @if (auth.isAuthenticated()) {
+      <button class="sign-out" type="button" (click)="signOut()">Sign out</button>
+    }
+  </header>
+
+  <main>
+    @if (auth.isAuthenticated()) {
+      <approval-quotes />
+    } @else {
+      <approval-login />
+    }
+  </main>
+</div>

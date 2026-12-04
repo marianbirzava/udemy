@@ -3,4 +3,4 @@ set -eu
 
 repo_root=$(git rev-parse --show-toplevel)
 printf '%s\n' "Running .NET unit tests before push..."
-exec dotnet test "$repo_root/src/awesome-pizza-dotnet.slnx"
+exec dotnet test "$repo_root/src/approval/approval-workflow.slnx"

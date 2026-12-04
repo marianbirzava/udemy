@@ -5,30 +5,27 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Awesome Pizza: Backend",
+            "name": "Approval Workflow: Backend",
             "type": "coreclr",
             "request": "launch",
-            "program": "${workspaceFolder}/src/dotnet/bin/Debug/net10.0/awesome-pizza-dotnet.dll",
-            "cwd": "${workspaceFolder}/src/dotnet",
+            "program": "${workspaceFolder}/src/approval/bin/Debug/net10.0/approval-workflow.dll",
+            "cwd": "${workspaceFolder}/src/approval",
             "stopAtEntry": false
         },
         {
-            "name": "Awesome Pizza: Frontend",
-            "type": "node",
+            "name": "Approval Workflow: Frontend",
+            "type": "node-terminal",
             "request": "launch",
-            "program": "${workspaceFolder}/src/ui/src/start.js",
+            "command": "npx --yes --package=node@22.22.3 --package=npm@10.8.2 -c \"npm start\"",
             "cwd": "${workspaceFolder}/src/ui",
-            "skipFiles": [
-                "<node_internals>/**"
-            ]
         }
     ],
     "compounds": [
         {
-            "name": "Awesome Pizza: Backend + Frontend",
+            "name": "Approval Workflow: Backend + Frontend",
             "configurations": [
-                "Awesome Pizza: Backend",
-                "Awesome Pizza: Frontend"
+                "Approval Workflow: Backend",
+                "Approval Workflow: Frontend"
             ],
             "stopAll": true
         }

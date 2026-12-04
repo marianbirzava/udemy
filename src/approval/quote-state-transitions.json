@@ -1,0 +1,109 @@
+{
+  "QuoteStateTransitions": {
+    "MaximumCommentLength": 2000,
+    "Transitions": [
+      {
+        "From": "Draft",
+        "To": "InReview",
+        "Action": "Submit",
+        "AllowedRoles": ["Requester"]
+      },
+      {
+        "From": "Draft",
+        "To": "AwaitingApprover",
+        "Action": "Submit",
+        "AllowedRoles": ["Requester"]
+      },
+      {
+        "From": "InReview",
+        "To": "InReview",
+        "Action": "Agree",
+        "AllowedRoles": ["Reviewer"]
+      },
+      {
+        "From": "InReview",
+        "To": "AwaitingApprover",
+        "Action": "Agree",
+        "AllowedRoles": ["Reviewer"]
+      },
+      {
+        "From": "InReview",
+        "To": "SentBack",
+        "Action": "Disagree",
+        "AllowedRoles": ["Reviewer"],
+        "RequiresComment": true
+      },
+      {
+        "From": "SentBack",
+        "To": "InReview",
+        "Action": "Resubmit",
+        "AllowedRoles": ["Requester"]
+      },
+      {
+        "From": "SentBack",
+        "To": "AwaitingApprover",
+        "Action": "Resubmit",
+        "AllowedRoles": ["Requester"]
+      },
+      {
+        "From": "InReview",
+        "To": "Draft",
+        "Action": "Recall",
+        "AllowedRoles": ["Requester"]
+      },
+      {
+        "From": "SentBack",
+        "To": "Draft",
+        "Action": "Recall",
+        "AllowedRoles": ["Requester"]
+      },
+      {
+        "From": "AwaitingApprover",
+        "To": "Draft",
+        "Action": "Recall",
+        "AllowedRoles": ["Requester"]
+      },
+      {
+        "From": "Draft",
+        "To": "Cancelled",
+        "Action": "Cancel",
+        "AllowedRoles": ["Requester", "Administrator"],
+        "RequiresComment": true
+      },
+      {
+        "From": "InReview",
+        "To": "Cancelled",
+        "Action": "Cancel",
+        "AllowedRoles": ["Requester", "Administrator"],
+        "RequiresComment": true
+      },
+      {
+        "From": "SentBack",
+        "To": "Cancelled",
+        "Action": "Cancel",
+        "AllowedRoles": ["Requester", "Administrator"],
+        "RequiresComment": true
+      },
+      {
+        "From": "AwaitingApprover",
+        "To": "Cancelled",
+        "Action": "Cancel",
+        "AllowedRoles": ["Requester", "Administrator"],
+        "RequiresComment": true
+      },
+      {
+        "From": "AwaitingApprover",
+        "To": "Approved",
+        "Action": "Approve",
+        "AllowedRoles": ["Approver"]
+      },
+      {
+        "From": "AwaitingApprover",
+        "To": "Rejected",
+        "Action": "Reject",
+        "AllowedRoles": ["Approver"],
+        "RequiresComment": true
+      }
+    ]
+  }
+}

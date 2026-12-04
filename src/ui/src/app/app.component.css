@@ -1,0 +1,51 @@
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #e8eaf0;
+  display: flex;
+  height: 72px;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 5vw, 72px);
+}
+
+.brand {
+  align-items: center;
+  color: #17233c;
+  display: inline-flex;
+  font-size: 15px;
+  font-weight: 700;
+  gap: 11px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  align-items: center;
+  background: #2f5be7;
+  border-radius: 10px;
+  color: white;
+  display: inline-flex;
+  font-size: 16px;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.sign-out {
+  background: transparent;
+  border: 0;
+  color: #59657b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 0 10px 14px;
+}
+
+.sign-out:hover {
+  color: #2f5be7;
+}

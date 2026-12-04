@@ -1,0 +1,166 @@
+.overlay {
+  align-items: center;
+  background: rgb(17 28 49 / 48%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 24px;
+  position: fixed;
+  z-index: 10;
+}
+
+.editor {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgb(16 28 52 / 24%);
+  max-height: calc(100vh - 48px);
+  max-width: 620px;
+  overflow-y: auto;
+  padding: 28px;
+  width: 100%;
+}
+
+.editor-header {
+  align-items: flex-start;
+  border-bottom: 1px solid #edf0f5;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+}
+
+.editor-header h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  margin: 6px 0 0;
+}
+
+.close-button {
+  background: #f3f5f9;
+  border: 0;
+  border-radius: 7px;
+  color: #637087;
+  cursor: pointer;
+  font-size: 23px;
+  height: 32px;
+  line-height: 1;
+  width: 32px;
+}
+
+.field-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field > span {
+  color: #34415a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field > span b {
+  color: #d3524a;
+}
+
+.field input,
+.field textarea {
+  background: #fff;
+  border: 1px solid #dfe3ec;
+  border-radius: 7px;
+  color: #17233c;
+  font-size: 13px;
+  min-height: 40px;
+  padding: 9px 11px;
+  resize: vertical;
+  width: 100%;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: #6984ed;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #a0a8b7;
+}
+
+.field-wide,
+.amount-fields {
+  grid-column: 1 / -1;
+}
+
+.amount-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 120px;
+}
+
+.field-error {
+  color: #a23a32;
+  font-size: 11px;
+}
+
+.editor-actions {
+  border-top: 1px solid #edf0f5;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 18px;
+}
+
+.secondary-button {
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 39px;
+  padding: 0 15px;
+}
+
+.secondary-button {
+  background: #fff;
+  border: 1px solid #dfe3ec;
+  color: #58647b;
+}
+
+.secondary-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 560px) {
+  .overlay {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .editor {
+    max-height: calc(100vh - 24px);
+    padding: 22px 18px;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-wide,
+  .amount-fields {
+    grid-column: auto;
+  }
+
+  .amount-fields {
+    grid-template-columns: minmax(0, 1fr) 95px;
+  }
+}

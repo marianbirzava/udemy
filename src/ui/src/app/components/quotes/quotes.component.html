@@ -1,0 +1,118 @@
+<section class="workspace">
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">WORKSPACE</span>
+      <h1>Quote requests</h1>
+      <p>Keep quote information organized from draft to decision.</p>
+    </div>
+    <button class="primary-button" type="button" (click)="openCreate()">＋ New quote</button>
+  </div>
+
+  <div class="summary-grid" aria-label="Quote summary">
+    <article class="summary-card">
+      <span class="summary-icon summary-icon--blue" aria-hidden="true">▤</span>
+      <div>
+        <p>All quotes</p>
+        <strong>{{ quotes().length }}</strong>
+      </div>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon summary-icon--amber" aria-hidden="true">◷</span>
+      <div>
+        <p>Drafts</p>
+        <strong>{{ draftCount() }}</strong>
+      </div>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon summary-icon--green" aria-hidden="true">↗</span>
+      <div>
+        <p>In progress</p>
+        <strong>{{ pendingCount() }}</strong>
+      </div>
+    </article>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="notice notice--error" role="alert">
+      <span>{{ errorMessage() }}</span>
+      <button type="button" (click)="errorMessage.set('')" aria-label="Dismiss error">×</button>
+    </div>
+  }
+  @if (statusMessage()) {
+    <div class="notice notice--success" role="status">{{ statusMessage() }}</div>
+  }
+
+  <section class="quote-panel" aria-labelledby="quotes-heading">
+    <header class="panel-heading">
+      <div>
+        <h2 id="quotes-heading">All requests</h2>
+        <p>View and manage your quote records</p>
+      </div>
+    </header>
+
+    @if (loading()) {
+      <div class="loading-state" role="status">Loading quotes…</div>
+    } @else if (quotes().length === 0) {
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">▤</span>
+        <h3>No quotes yet</h3>
+        <p>Create a quote to start tracking a request.</p>
+        <button class="primary-button" type="button" (click)="openCreate()">Create your first quote</button>
+      </div>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Reference</th>
+              <th scope="col">Title / Category</th>
+              <th scope="col">State</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Created</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (quote of quotes(); track quote.id) {
+              <tr>
+                <td>
+                  <span class="reference">{{ quote.reference }}</span>
+                  <span class="muted-cell">by {{ quote.requesterId }}</span>
+                </td>
+                <td>
+                  <span class="quote-title">{{ quote.title || 'Untitled quote' }}</span>
+                  <span class="muted-cell">{{ quote.categoryId || 'No category' }}</span>
+                </td>
+                <td><span [class]="stateClass(quote.state)">{{ quote.state }}</span></td>
+                <td class="amount-cell">
+                  @if (quote.totalAmount !== null) {
+                    {{ quote.totalAmount | number: '1.2-2' }} {{ quote.currencyCode || 'EUR' }}
+                  } @else {
+                    <span class="muted-cell">—</span>
+                  }
+                </td>
+                <td class="date-cell">{{ quote.createdAt | date: 'mediumDate' }}</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="text-action" type="button" (click)="openEdit(quote)">Edit</button>
+                    <button class="text-action text-action--danger" type="button" (click)="deleteQuote(quote)">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</section>
+
+@if (editorOpen()) {
+  <approval-quote-form
+    [quote]="editingQuote()"
+    [saving]="saving()"
+    [errorMessage]="errorMessage()"
+    (saveQuote)="saveQuote($event)"
+    (cancel)="closeEditor()"
+  />
+}

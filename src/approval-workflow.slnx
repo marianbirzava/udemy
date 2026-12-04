@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="approval/approval-workflow.csproj" />
+  <Project Path="approval.Data/approval-workflow.Data.csproj" />
+  <Project Path="approval.Tests/approval-workflow.Tests.csproj" />
+</Solution>

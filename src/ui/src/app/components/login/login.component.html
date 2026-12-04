@@ -1,0 +1,48 @@
+<section class="login-layout">
+  <div class="login-copy">
+    <span class="eyebrow">QUOTE MANAGEMENT</span>
+    <h1>Keep every request moving.</h1>
+    <p>Manage quote details and follow each request in one clear workspace.</p>
+    <div class="login-note">
+      <span class="note-icon" aria-hidden="true">✓</span>
+      <span>Sign in to create, review, and update quote records.</span>
+    </div>
+  </div>
+
+  <form class="login-card" (ngSubmit)="signIn()" #loginForm="ngForm">
+    <div class="card-heading">
+      <span class="eyebrow">WELCOME BACK</span>
+      <h2>Sign in</h2>
+      <p>Use your account to access the quote workspace.</p>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="form-error" role="alert">{{ errorMessage() }}</div>
+    }
+
+    <label for="username">Username</label>
+    <input
+      id="username"
+      name="username"
+      type="text"
+      autocomplete="username"
+      [(ngModel)]="username"
+      required
+    />
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      autocomplete="current-password"
+      [(ngModel)]="password"
+      required
+    />
+
+    <button class="primary-button sign-in-button" type="submit" [disabled]="loading() || loginForm.invalid">
+      {{ loading() ? 'Signing in…' : 'Sign in' }}
+    </button>
+    <p class="demo-hint">Demo account: <strong>user</strong> / <strong>pass</strong></p>
+  </form>
+</section>
